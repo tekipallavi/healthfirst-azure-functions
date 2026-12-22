@@ -1,0 +1,28 @@
+::::::Tools needed
+# Add Microsoft's package feed
+curl -fsSLo /tmp/packages-microsoft-prod.deb \
+  https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb
+sudo dpkg -i /tmp/packages-microsoft-prod.deb
+rm /tmp/packages-microsoft-prod.deb
+
+# Install the .NET 10 SDK and Azure Functions Core Tools v4
+sudo apt-get update
+sudo apt-get install -y dotnet-sdk-10.0 azure-functions-core-tools-4
+
+# Check the installed versions
+dotnet --version
+func --version
+
+::::::: create azure functions repo
+func init . --worker-runtime dotnet-isolated --target-framework net10.0
+
+
+::::::: create templates for azure service bus abnd timer trigger
+func new --template "ServiceBusQueueTrigger" --name ExportRequestConsumer
+func new --template "Timer trigger" --name ExportRequestProcessor
+
+
+:::: Add nugget packages as needed
+dotnet add package Microsoft.Azure.Functions.Worker.Extensions.ServiceBus
+dotnet add package Microsoft.Azure.Functions.Worker.Extensions.Timer
+
