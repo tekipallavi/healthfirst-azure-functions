@@ -26,3 +26,9 @@ func new --template "Timer trigger" --name ExportRequestProcessor
 dotnet add package Microsoft.Azure.Functions.Worker.Extensions.ServiceBus
 dotnet add package Microsoft.Azure.Functions.Worker.Extensions.Timer
 
+:::: local authentication enabled in azure app
+
+:::: run function app
+dotnet build
+func start
+

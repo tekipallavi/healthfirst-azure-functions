@@ -17,7 +17,7 @@ public class ExportRequestConsumer
 
     [Function(nameof(ExportRequestConsumer))]
     public async Task Run(
-        [ServiceBusTrigger("myqueue", Connection = "")]
+        [ServiceBusTrigger("export-offline", Connection = "ServiceBusConnection")]
         ServiceBusReceivedMessage message,
         ServiceBusMessageActions messageActions)
     {
