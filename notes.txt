@@ -32,3 +32,24 @@ dotnet add package Microsoft.Azure.Functions.Worker.Extensions.Timer
 dotnet build
 func start
 
+:::: install EFCORE
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 10.0.0
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 10.0.0
+
+dotnet tool install --global dotnet-ef --version 10.0.0
+dotnet ef --version
+
+::::: add variables for scaffolding
+export ConnectionStrings__ExportDatabase="$(python3 -c 'import json; print(json.load(open("local.settings.json"))["Values"]["ConnectionStrings__ExportDatabase"])')"
+
+:::::scaffolding command
+dotnet ef dbcontext scaffold \
+  "Name=ConnectionStrings:ExportDatabase" \
+  Microsoft.EntityFrameworkCore.SqlServer \
+  --context ExportOfflineDbContext \
+  --context-dir Data \
+  --output-dir Data/Entities \
+  --schema exports \
+  --table ExportOfflineRequests \
+  --no-onconfiguring \
+  --use-database-names
